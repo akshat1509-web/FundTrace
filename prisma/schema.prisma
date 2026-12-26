@@ -1,0 +1,191 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  DONOR
+  NGO_ADMIN
+  VERIFIER
+  AUDITOR
+}
+
+enum CampaignCategory {
+  HEALTHCARE
+  EDUCATION
+  ENVIRONMENT
+  DISASTER_RELIEF
+  COMMUNITY_DEVELOPMENT
+  EMERGENCY_AID
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  SUBMITTED
+  APPROVED
+  RELEASED
+  REJECTED
+}
+
+enum ExpenseCategory {
+  SUPPLIES_MATERIALS
+  LOGISTICS_TRANSPORT
+  LABOR_CONTRACTORS
+  EQUIPMENT
+  ADMINISTRATIVE
+  MEDICAL
+  FOOD_WATER
+  OTHER
+}
+
+model Organization {
+  id               String       @id @default(cuid())
+  name             String
+  slug             String       @unique
+  description      String       @db.Text
+  logoUrl          String?
+  website          String?
+  registrationNo   String       @unique
+  country          String
+  contactEmail     String
+  walletAddress    String       @unique
+  isVerified       Boolean      @default(false)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  campaigns        Campaign[]
+  members          User[]
+}
+
+model User {
+  id               String            @id @default(cuid())
+  walletAddress    String            @unique
+  email            String?           @unique
+  name             String?
+  role             Role              @default(DONOR)
+  organizationId   String?
+  organization     Organization?     @relation(fields: [organizationId], references: [id])
+  donations        Donation[]
+  verifications    VerificationLog[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model Campaign {
+  id                String            @id @default(cuid())
+  organizationId    String
+  organization      Organization      @relation(fields: [organizationId], references: [id])
+  title             String
+  slug              String            @unique
+  summary           String
+  description       String            @db.Text
+  bannerUrl         String?
+  category          CampaignCategory
+  // Monetary fields stored in wei / smallest unit (Decimal with 0 fractional precision)
+  targetAmountWei   Decimal           @db.Decimal(36, 0)
+  raisedAmountWei   Decimal           @default(0) @db.Decimal(36, 0)
+  releasedAmountWei Decimal           @default(0) @db.Decimal(36, 0)
+  spentAmountWei    Decimal           @default(0) @db.Decimal(36, 0)
+  currencySymbol    String            @default("ETH")
+  status            CampaignStatus    @default(ACTIVE)
+  contractAddress   String?           @unique
+  creationTxHash    String?
+  verifierWallet    String
+  startDate         DateTime          @default(now())
+  endDate           DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  milestones        Milestone[]
+  donations         Donation[]
+  expenses          Expense[]
+}
+
+model Milestone {
+  id                   String            @id @default(cuid())
+  campaignId           String
+  campaign             Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  onChainIndex         Int               // 0-indexed milestone position in smart contract
+  title                String
+  description          String            @db.Text
+  deliverablesSummary  String            @db.Text
+  targetAmountWei      Decimal           @db.Decimal(36, 0)
+  percentageBasisPts   Int               // 10,000 = 100.00%
+  releasedAmountWei    Decimal           @default(0) @db.Decimal(36, 0)
+  deadline             DateTime
+  status               MilestoneStatus   @default(PENDING)
+  evidenceDescription  String?           @db.Text
+  evidenceDocUrl       String?
+  evidenceIpfsHash     String?
+  submissionDate       DateTime?
+  approvalDate         DateTime?
+  releaseTxHash        String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  expenses             Expense[]
+  verificationLogs     VerificationLog[]
+}
+
+model Donation {
+  id               String       @id @default(cuid())
+  campaignId       String
+  campaign         Campaign     @relation(fields: [campaignId], references: [id])
+  donorUserId      String?
+  donor            User?        @relation(fields: [donorUserId], references: [id])
+  donorWallet      String
+  donorName        String?
+  donorEmail       String?
+  amountWei        Decimal      @db.Decimal(36, 0)
+  currencySymbol   String       @default("ETH")
+  txHash           String       @unique
+  blockNumber      BigInt?
+  receiptNumber    String       @unique
+  message          String?
+  isAnonymous      Boolean      @default(false)
+  timestamp        DateTime     @default(now())
+}
+
+model Expense {
+  id               String          @id @default(cuid())
+  campaignId       String
+  campaign         Campaign        @relation(fields: [campaignId], references: [id])
+  milestoneId      String
+  milestone        Milestone       @relation(fields: [milestoneId], references: [id])
+  title            String
+  description      String          @db.Text
+  category         ExpenseCategory
+  amountWei        Decimal         @db.Decimal(36, 0)
+  currencySymbol   String          @default("ETH")
+  vendorName       String
+  vendorContact    String?
+  invoiceNumber    String?
+  receiptUrl       String?
+  receiptIpfsHash  String?
+  spentAt          DateTime
+  recordedByWallet String
+  createdAt        DateTime        @default(now())
+}
+
+model VerificationLog {
+  id               String          @id @default(cuid())
+  milestoneId      String
+  milestone        Milestone       @relation(fields: [milestoneId], references: [id])
+  verifierUserId   String?
+  verifier         User?           @relation(fields: [verifierUserId], references: [id])
+  verifierWallet   String
+  decision         MilestoneStatus // APPROVED or REJECTED
+  comments         String          @db.Text
+  txHash           String?
+  createdAt        DateTime        @default(now())
+}

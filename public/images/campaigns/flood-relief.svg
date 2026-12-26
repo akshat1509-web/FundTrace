@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="rainSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="60%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="floodWater" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="30%" stop-color="#0e7490" />
+      <stop offset="100%" stop-color="#155e75" />
+    </linearGradient>
+    <linearGradient id="boatHull" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="350" fill="url(#rainSky)" />
+
+  <!-- Rain Clouds -->
+  <path d="M100 180 Q 250 80 400 160 Q 550 90 700 150 Q 850 80 1000 160 L 1200 180 L 1200 350 L 0 350 Z" fill="#1e293b" opacity="0.6" />
+  <path d="M0 240 Q 300 150 600 220 Q 900 140 1200 230 L 1200 350 L 0 350 Z" fill="#334155" opacity="0.8" />
+
+  <!-- Flood Waters -->
+  <rect y="350" width="1200" height="325" fill="url(#floodWater)" />
+
+  <!-- Water Waves / Reflections -->
+  <path d="M0 400 C 200 380, 400 420, 600 395 C 800 370, 1000 415, 1200 390 L 1200 675 L 0 675 Z" fill="#0891b2" opacity="0.3" />
+  <path d="M0 480 C 300 460, 600 500, 900 470 C 1050 455, 1150 490, 1200 475 L 1200 675 L 0 675 Z" fill="#0e7490" opacity="0.4" />
+
+  <!-- Distant Submerged Island & Relief Tent -->
+  <path d="M800 380 C 850 350, 1050 350, 1150 380 Z" fill="#166534" />
+  <!-- Red Cross Emergency Tent -->
+  <polygon points="920,380 960,310 1000,380" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="955" y="340" width="10" height="25" fill="#dc2626" />
+  <rect x="947" y="348" width="26" height="9" fill="#dc2626" />
+
+  <!-- Emergency Mobile Medical Riverboat -->
+  <g filter="url(#shadow)">
+    <!-- Boat Hull -->
+    <path d="M300 520 L 750 520 L 850 450 L 250 450 Z" fill="url(#boatHull)" />
+    <!-- White Stripe -->
+    <path d="M265 470 L 825 470 L 810 485 L 280 485 Z" fill="#ffffff" />
+    <text x="540" y="482" fill="#dc2626" font-family="sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="2">RAPID RELIEF MEDICAL CLINIC</text>
+
+    <!-- Cabin Structure -->
+    <rect x="350" y="330" width="360" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" />
+    <rect x="330" y="315" width="400" height="18" rx="4" fill="#0284c7" />
+
+    <!-- Red Cross Symbol on Cabin -->
+    <rect x="515" y="360" width="30" height="60" fill="#dc2626" rx="2" />
+    <rect x="500" y="375" width="60" height="30" fill="#dc2626" rx="2" />
+
+    <!-- Windows -->
+    <rect x="380" y="360" width="45" height="35" rx="4" fill="#0284c7" opacity="0.8" />
+    <rect x="440" y="360" width="45" height="35" rx="4" fill="#0284c7" opacity="0.8" />
+    <rect x="580" y="360" width="45" height="35" rx="4" fill="#0284c7" opacity="0.8" />
+    <rect x="640" y="360" width="45" height="35" rx="4" fill="#0284c7" opacity="0.8" />
+
+    <!-- Medical Supply Crates on Deck -->
+    <rect x="730" y="415" width="40" height="35" rx="3" fill="#ca8a04" stroke="#854d0e" stroke-width="2" />
+    <rect x="775" y="425" width="35" height="25" rx="3" fill="#ca8a04" stroke="#854d0e" stroke-width="2" />
+    <rect x="740" y="390" width="30" height="25" rx="3" fill="#ca8a04" stroke="#854d0e" stroke-width="2" />
+    <text x="750" y="438" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="10">MED</text>
+
+    <!-- Radar / Communication Mast -->
+    <line x1="530" y1="315" x2="530" y2="240" stroke="#475569" stroke-width="6" />
+    <circle cx="530" cy="235" r="12" fill="#ef4444" />
+  </g>
+
+  <!-- Badges / Information Overlay -->
+  <rect x="40" y="40" width="430" height="70" rx="12" fill="#0f172a" fill-opacity="0.85" />
+  <circle cx="75" cy="75" r="20" fill="#dc2626" />
+  <rect x="71" y="63" width="8" height="24" fill="#ffffff" />
+  <rect x="63" y="71" width="24" height="8" fill="#ffffff" />
+  <text x="110" y="68" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="15">Emergency Flood Medical Aid</text>
+  <text x="110" y="88" fill="#fca5a5" font-family="sans-serif" font-size="12">3 Boat Clinics • Anti-Venom & Trauma Aid</text>
+</svg>
